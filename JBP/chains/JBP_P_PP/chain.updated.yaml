@@ -1,0 +1,156 @@
+theory:
+  bg:
+    mode: fit
+    model: jbp
+    params: null
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: bg_theory_param.BackgroundCAMBParam
+    python_path: /home/claude/q0/scripts
+    input_params:
+    - H0
+    - ombh2
+    - omch2
+    - w0p
+    - w1p
+    output_params:
+    - thetastar
+    - rdrag
+    - q0
+    - w_z0
+likelihood:
+  cmb_compressed:
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: cmb_compressed2.CMBCompressedDESI
+    python_path: /home/claude/q0/scripts
+    input_params:
+    - ombh2
+    - omch2
+    output_params: []
+  sn.pantheonplus:
+    path: null
+    dataset_file: PantheonPlus/config.dataset
+    dataset_params: null
+    aliases:
+    - PantheonPlus
+    use_abs_mag: false
+    speed: 100
+    type: SN
+    stop_at_error: false
+    version: null
+    input_params: []
+    output_params: []
+params:
+  H0:
+    prior:
+      min: 40
+      max: 100
+    ref:
+      dist: norm
+      loc: 68
+      scale: 1
+    proposal: 0.5
+    latex: H_0
+  ombh2:
+    prior:
+      min: 0.005
+      max: 0.1
+    ref:
+      dist: norm
+      loc: 0.0222
+      scale: 0.0002
+    proposal: 0.0001
+    latex: \omega_b
+  Om:
+    prior:
+      min: 0.05
+      max: 0.7
+    ref:
+      dist: norm
+      loc: 0.31
+      scale: 0.01
+    proposal: 0.005
+    latex: \Omega_{m0}
+    drop: true
+  omch2:
+    value: 'lambda Om, H0, ombh2: Om*(H0/100.)**2 - ombh2'
+    latex: \omega_c
+    derived: true
+  thetastar:
+    derived: true
+  rdrag:
+    derived: true
+  q0:
+    derived: true
+  w_z0:
+    derived: true
+  w0p:
+    prior:
+      min: -3.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: -1.0
+      scale: 0.05
+    proposal: 0.03
+    latex: w_0
+  w1p:
+    prior:
+      min: -3.0
+      max: 2.0
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.1
+    proposal: 0.1
+    latex: w_1
+  chi2__SN:
+    latex: \chi^2_\mathrm{SN}
+    derived: true
+sampler:
+  mcmc:
+    sampler_type: mcmc
+    supports_periodic_params: true
+    burn_in: 0
+    max_tries: 10000
+    covmat: null
+    covmat_params: null
+    proposal_scale: 2.4
+    output_every: 60s
+    learn_every: 40d
+    temperature: 1
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 2.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+    max_samples: .inf
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2
+    Rminus1_cl_level: 0.95
+    Rminus1_single_split: 4
+    measure_speeds: true
+    oversample_power: 0.4
+    oversample_thin: true
+    drag: false
+    blocking:
+    - - 1
+      - - H0
+        - ombh2
+        - Om
+        - w0p
+        - w1p
+    callback_function: null
+    callback_every: null
+    seed: null
+    check_every: null
+    oversample: null
+    drag_limits: null
+    fallback_covmat_scale: 4
+    version: 3.6.2
+packages_path: /home/claude/q0/packages
+output: chain
+version: 3.6.2

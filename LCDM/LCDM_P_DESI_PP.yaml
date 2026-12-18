@@ -1,0 +1,62 @@
+theory:
+  camb:
+    extra_args:
+      num_massive_neutrinos: 1
+      lens_potential_accuracy: 0
+likelihood:
+  cmb_compressed:
+    class: cmb_compressed.CMBCompressedDESI
+    python_path: /home/claude/q0/scripts
+  bao.desi_dr2.desi_bao_all: null
+  sn.pantheonplus: null
+params:
+  H0:
+    prior:
+      min: 40
+      max: 100
+    ref:
+      dist: norm
+      loc: 68
+      scale: 1
+    proposal: 0.5
+    latex: H_0
+  ombh2:
+    prior:
+      min: 0.005
+      max: 0.1
+    ref:
+      dist: norm
+      loc: 0.0222
+      scale: 0.0002
+    proposal: 0.0001
+    latex: \omega_b
+  Om:
+    prior:
+      min: 0.05
+      max: 0.7
+    ref:
+      dist: norm
+      loc: 0.31
+      scale: 0.01
+    proposal: 0.005
+    latex: \Omega_{m0}
+    drop: true
+  omch2:
+    value: 'lambda Om, H0, ombh2: Om*(H0/100.)**2 - ombh2'
+    latex: \omega_c
+  mnu: 0.06
+  nnu: 3.044
+  tau: 0.0544
+  As: 2.1e-09
+  ns: 0.965
+  thetastar:
+    latex: 100\theta_*
+  rdrag:
+    latex: r_d
+sampler:
+  mcmc:
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2
+    max_tries: 10000
+packages_path: /home/claude/q0/packages
+output: /home/claude/q0/chains/LCDM_P_DESI_PP/chain
