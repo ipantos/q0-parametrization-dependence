@@ -1,9 +1,12 @@
 """chi2 of each likelihood, native CPL vs tabulated CPL, at two test points."""
-import yaml, sys
-sys.path.insert(0, "/home/claude/q0/scripts")
+import yaml, sys, os
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+sys.path.insert(0, str(REPO / "common"))
 from cobaya.model import get_model
+os.chdir(REPO / "CPL")   # the paths in the yaml files are relative to the model folder
 def mk(f):
-    d = yaml.safe_load(open(f"/home/claude/q0/scripts/{f}.yaml")); d.pop("sampler", None); d.pop("output", None)
+    d = yaml.safe_load(open(f"{f}.yaml")); d.pop("sampler", None); d.pop("output", None)
     return get_model(d)
 nat, tab = mk("CPL_P_DESI_PP"), mk("CPLtab_P_DESI_PP")
 pts = [dict(H0=67.5, ombh2=0.02231, Om=0.3095, w0=-0.853, wa=-0.522, Mb=-19.4),

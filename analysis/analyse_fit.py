@@ -1,11 +1,14 @@
 """q0 and summary for a native-CAMB fit (LCDM, wCDM or CPL), plus numerical minimum of chi^2.
 q0 = 0.5*(Om0 + Onu0) + Or0 + 0.5*(1 + 3*w0)*ODE0, with CAMB density parameters.
-usage: python analyse_fit.py <yaml> <chain_root>"""
+Usage, from the model folder (the paths in the yaml are relative to it):
+python3 ../analysis/analyse_fit.py <yaml> <chain_root>, e.g.
+cd CPL; python3 ../analysis/analyse_fit.py CPL_P_DESI_PP.yaml chains/CPL_P_DESI_PP/chain"""
 import sys, yaml, numpy as np, camb
 from scipy.optimize import minimize
 from getdist import loadMCSamples
 from cobaya.model import get_model
-sys.path.insert(0, "/home/claude/q0/scripts")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 yml, root = sys.argv[1], sys.argv[2]
 def bg(H0, ob, oc, w=None, wa=0.0):
     p = camb.CAMBparams(); p.set_cosmology(H0=H0, ombh2=ob, omch2=oc, mnu=0.06, num_massive_neutrinos=1, nnu=3.044)

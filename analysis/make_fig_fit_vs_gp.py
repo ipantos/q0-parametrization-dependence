@@ -4,7 +4,8 @@ Planck+SDSS+Pantheon+ (right). Parametric fits (blue squares) and GPs with (l, s
 import json, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-R = json.load(open("/home/claude/q0/results.json"))
+from pathlib import Path
+R = json.load(open(Path(__file__).resolve().parent / "results.json"))
 OUT = ""   # output folder
 BLUE, ORANGE = "#257de0", "#f47230"
 plt.rcParams.update({"font.size": 10, "axes.linewidth": 0.8, "font.family": "serif", "mathtext.fontset": "cm"})
@@ -14,13 +15,11 @@ combos = [("P_DESI_PP", "Planck+DESI+Pantheon+"), ("P_SDSS_PP", "Planck+SDSS+Pan
 def val(key, par):
     if par == "w0" and key.startswith("fit_LCDM"): return -1.0, 0.0
     d = R[key][par]; return d["mean"], d["sd"]
-TITLES = {"q0": r"$\mathbfit{q}_\mathbf{0}$: parametric fits vs GP reconstructions for the six models",
-          "w0": r"$\mathbfit{w}_\mathbf{0}\mathbf{=}\mathbfit{w}\mathbf{(0)}$: parametric fits vs GP reconstructions for the six models"}
 for par, lab in [("q0", r"$q_0$"), ("w0", r"$w_0=w(0)$")]:
     keys = [f"{k}_{m}{t}_{c}" for c, _ in combos for m in ms for k, t in [("fit", ""), ("gp", "_l1.2_s0.6")]]
     lo = min(val(k, par)[0] - val(k, par)[1] for k in keys); hi = max(val(k, par)[0] + val(k, par)[1] for k in keys)
     pad = 0.05 * (hi - lo)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 4.0), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.6), sharey=True)
     for ax, (c, title) in zip(axes, combos):
         if par == "w0": ax.axvline(-1, color="0.55", lw=0.8, ls="--")
         for i, m in enumerate(ms):
@@ -34,8 +33,7 @@ for par, lab in [("q0", r"$q_0$"), ("w0", r"$w_0=w(0)$")]:
     axes[0].set_yticks(range(len(ms))); axes[0].set_yticklabels([names[m] for m in ms][::-1]); axes[0].set_ylim(-0.6, len(ms) - 0.4)
     h1 = plt.Line2D([], [], color=BLUE, marker="s", ls="", ms=6, label="parametric fit")
     h2 = plt.Line2D([], [], color=ORANGE, marker="o", ls="", ms=6, label=r"GP, $(\ell,\sigma_f)=(1.2,0.6)$")
-    fig.suptitle(TITLES[par], fontsize=13, fontweight="bold", color="black", y=0.985)
-    fig.legend(handles=[h1, h2], loc="upper center", bbox_to_anchor=(0.5, 0.94), ncol=2, frameon=False, fontsize=9)
-    fig.tight_layout(); fig.subplots_adjust(top=0.80)
+    fig.legend(handles=[h1, h2], loc="upper center", ncol=2, frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0, 1, 0.92))
     fig.savefig(OUT + f"fig_{par}_fit_vs_gp.pdf"); fig.savefig(OUT + f"fig_{par}_fit_vs_gp.png", dpi=150); plt.close(fig)
 print("ok")

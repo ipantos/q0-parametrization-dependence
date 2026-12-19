@@ -1,12 +1,15 @@
 """q0 and summary for a BA / JBP / LOG fit made with bg_theory_param,
 plus the numerical minimum of chi^2 (start: best sample) and q0 there from
 q0 = 0.5*(Om0 + Onu0) + Or0 + 0.5*(1 + 3*w0)*ODE0 and from a numerical derivative of H(z).
-Usage: python3 -I analyse_param_fit.py <yaml> <chain_root>"""
+Usage, from the model folder (the paths in the yaml are relative to it):
+python3 -I ../analysis/analyse_param_fit.py <yaml> <chain_root>, e.g.
+cd BA; python3 -I ../analysis/analyse_param_fit.py BA_P_DESI_PP.yaml chains/BA_P_DESI_PP/chain"""
 import sys, yaml, numpy as np, camb
 from scipy.optimize import minimize
 from getdist import loadMCSamples
 from cobaya.model import get_model
-sys.path.insert(0, "/home/claude/q0/scripts")
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "common"))
 import bg_theory_param as B
 
 yml, root = sys.argv[1], sys.argv[2]

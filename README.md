@@ -110,10 +110,20 @@ Software used: Python 3.13, Cobaya 3.6.2, CAMB 2.0.5, GetDist 1.7.7, NumPy 2.5.3
 SciPy 1.18.1. The data files are those installed by `cobaya-install` for the
 likelihoods above.
 
-The configuration files and scripts contain the absolute paths of the machine on
-which they were run: code in `/home/claude/q0/scripts`, chains in
-`/home/claude/q0/chains`, Cobaya packages in `/home/claude/q0/packages`.
-To run a chain again, put the files of `common/` and the configuration files in one
-folder and change `python_path`, `output` and `packages_path` in the `.yaml` files
-(and the paths at the top of the scripts) accordingly. A run is started with
-`cobaya-run <file>.yaml`.
+The paths in the configuration files are relative to the model folder (code in
+`../common`, chain in `chains/<run>/`), so a chain is run from that folder, e.g.
+
+    cd CPL
+    cobaya-run -p <folder of the Cobaya packages> CPL_P_DESI_PP.yaml
+
+where the folder of the Cobaya packages is the one used by `cobaya-install`. Since the
+chains of this repository are already in `chains/<run>/`, Cobaya asks for the option
+`--force` to run a chain again from the start, which overwrites them.
+`analysis/analyse_fit.py` and `analysis/analyse_param_fit.py` are also run from the model
+folder (see the usage at the top of each); the other scripts find the chains and the
+results files from their own location in the repository and can be run from any folder.
+
+The `chain.updated.yaml` files were written by Cobaya during each run and are kept as
+they were: they record the run as it was made, including the absolute paths of the
+machine on which it was made (code in `/home/claude/q0/scripts`, chains in
+`/home/claude/q0/chains`, Cobaya packages in `/home/claude/q0/packages`).

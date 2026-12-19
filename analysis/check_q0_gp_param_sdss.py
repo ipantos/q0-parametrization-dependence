@@ -2,11 +2,17 @@
 q0 = 0.5*(Om0 + Onu0) + Or0 + 0.5*(1 + 3*w0)*ODE0 (derived parameter in the chain) versus a numerical
 derivative of H(z) (same method as check_q0_gp.py)."""
 import sys, numpy as np, camb, yaml
-sys.path.insert(0, "/home/claude/q0/scripts")
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+def chain_root(run):
+    """Root name of the chain files of a run, in <model folder>/chains/<run>/."""
+    model = run[3:].split("mean")[0] if run.startswith("GP_") else run.split("_")[0]
+    return str(REPO / model / "chains" / run / "chain")
+sys.path.insert(0, str(REPO / "common"))
 import bg_theory_param as BP
 from getdist import loadMCSamples
 for m in ["BA", "JBP", "LOG"]:
-    root = f"/home/claude/q0/chains/GP_{m}mean_l1.2_s0.6_P_SDSS_PP/chain"
+    root = chain_root(f"GP_{m}mean_l1.2_s0.6_P_SDSS_PP")
     info = yaml.safe_load(open(root + ".updated.yaml")); pr = info["params"]
     g = lambda k: pr[k]["value"] if isinstance(pr[k], dict) else pr[k]
     s = loadMCSamples(root, settings={"ignore_rows": 0.3}); P = s.getParams(); i = np.argmin(s.loglikes)

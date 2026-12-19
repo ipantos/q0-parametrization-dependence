@@ -4,9 +4,14 @@ column 0. For native-CAMB fits q0 is computed for every kept row from
 q0 = 0.5*(Om0 + Onu0) + Or0 + 0.5*(1 + 3*w0)*ODE0 with CAMB densities; for the other chains the stored
 q0 column is used and checked against the same formula on 150 random rows."""
 import json, numpy as np, camb
-C = "/home/claude/q0/chains/"
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+def chain_root(run):
+    """Root name of the chain files of a run, in <model folder>/chains/<run>/."""
+    model = run[3:].split("mean")[0] if run.startswith("GP_") else run.split("_")[0]
+    return str(REPO / model / "chains" / run / "chain")
 def load(name):
-    f = C + name + "/chain.1.txt"; h = open(f).readline().split()[1:]
+    f = chain_root(name) + ".1.txt"; h = open(f).readline().split()[1:]
     d = np.loadtxt(f); d = d[int(0.3 * len(d)):]
     return {k: d[:, i] for i, k in enumerate(h)}
 def q0_formula(H0, ob, oc, w0):

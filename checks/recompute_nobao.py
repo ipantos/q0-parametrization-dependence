@@ -1,8 +1,14 @@
 """Independent recomputation (numpy, raw chain files, first 30% of rows dropped) of the no-BAO results; compared with results_nobao.json."""
 import json, numpy as np, camb
-C = "/home/claude/q0/chains/"; N = json.load(open("/home/claude/q0/results_nobao.json"))
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+def chain_root(run):
+    """Root name of the chain files of a run, in <model folder>/chains/<run>/."""
+    model = run[3:].split("mean")[0] if run.startswith("GP_") else run.split("_")[0]
+    return str(REPO / model / "chains" / run / "chain")
+N = json.load(open(REPO / "analysis" / "results_nobao.json"))
 def load(n):
-    f = open(C + n + "/chain.1.txt"); h = f.readline().lstrip("#").split(); d = np.loadtxt(f); d = d[int(0.3 * len(d)):]
+    f = open(chain_root(n) + ".1.txt"); h = f.readline().lstrip("#").split(); d = np.loadtxt(f); d = d[int(0.3 * len(d)):]
     return {k: d[:, i] for i, k in enumerate(h)}
 def ms(x, w): m = np.sum(w * x) / np.sum(w); return m, np.sqrt(np.sum(w * (x - m) ** 2) / np.sum(w))
 def q0n(H0, ob, oc, w0, wa):

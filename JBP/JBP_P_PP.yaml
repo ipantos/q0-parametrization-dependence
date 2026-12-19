@@ -1,13 +1,13 @@
 theory:
   bg:
     class: bg_theory_param.BackgroundCAMBParam
-    python_path: /home/claude/q0/scripts
+    python_path: ../common
     mode: fit
     model: jbp
 likelihood:
   cmb_compressed:
     class: cmb_compressed2.CMBCompressedDESI
-    python_path: /home/claude/q0/scripts
+    python_path: ../common
   sn.pantheonplus: null
 params:
   H0:
@@ -73,5 +73,4 @@ sampler:
     Rminus1_stop: 0.01
     Rminus1_cl_stop: 0.2
     max_tries: 10000
-packages_path: /home/claude/q0/packages
-output: /home/claude/q0/chains/JBP_P_PP/chain
+output: chains/JBP_P_PP/chain

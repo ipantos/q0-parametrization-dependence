@@ -2,10 +2,16 @@
 density between z = 1090 and z = 1e5, checked on the chain."""
 import sys, numpy as np
 from scipy.optimize import brentq
-sys.path.insert(0, "/home/claude/q0/scripts")
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+def chain_root(run):
+    """Root name of the chain files of a run, in <model folder>/chains/<run>/."""
+    model = run[3:].split("mean")[0] if run.startswith("GP_") else run.split("_")[0]
+    return str(REPO / model / "chains" / run / "chain")
+sys.path.insert(0, str(REPO / "common"))
 from bg_theory_param import de_fraction_log, ZGUARD
 def load(n):
-    f = open(f"/home/claude/q0/chains/{n}/chain.1.txt"); h = f.readline().lstrip("#").split(); d = np.loadtxt(f)
+    f = open(chain_root(n) + ".1.txt"); h = f.readline().lstrip("#").split(); d = np.loadtxt(f)
     d = d[int(0.3 * len(d)):]; return {k: d[:, i] for i, k in enumerate(h)}
 def fmax(w0, w1, H0, ob, oc): return np.max(de_fraction_log(ZGUARD, w0, w1, H0, ob, oc))
 for n in ["LOG_P_PP"]:

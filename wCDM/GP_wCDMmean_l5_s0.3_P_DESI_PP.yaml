@@ -1,12 +1,12 @@
 theory:
   bg:
     class: bg_theory.BackgroundCAMB
-    python_path: /home/claude/q0/scripts
+    python_path: ../common
     mode: gp
 likelihood:
   cmb_compressed:
     class: cmb_compressed2.CMBCompressedDESI
-    python_path: /home/claude/q0/scripts
+    python_path: ../common
   bao.desi_dr2.desi_bao_all: null
   sn.pantheonplus: null
 params:
@@ -178,5 +178,4 @@ sampler:
     Rminus1_stop: 0.01
     Rminus1_cl_stop: 0.2
     max_tries: 10000
-packages_path: /home/claude/q0/packages
-output: /home/claude/q0/chains/GP_wCDMmean_l5_s0.3_P_DESI_PP/chain
+output: chains/GP_wCDMmean_l5_s0.3_P_DESI_PP/chain

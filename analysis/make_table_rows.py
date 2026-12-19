@@ -1,7 +1,8 @@
 """LaTeX rows of the table of fits and the table of GPs (runs with BAO) from results.json
 (posterior mean +- sd; D in units of sigma)."""
 import json, numpy as np
-R = json.load(open("/home/claude/q0/results.json"))
+from pathlib import Path
+R = json.load(open(Path(__file__).resolve().parent / "results.json"))
 D = lambda a, b: abs(a[0] - b[0]) / np.hypot(a[1], b[1])
 v = lambda k, p: (R[k][p]["mean"], R[k][p]["sd"])
 pm = lambda x: f"${x[0]:.3f}\\pm{x[1]:.3f}$"

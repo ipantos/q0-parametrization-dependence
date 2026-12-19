@@ -7,7 +7,7 @@ theory:
 likelihood:
   cmb_compressed:
     class: cmb_compressed.CMBCompressedDESI
-    python_path: /home/claude/q0/scripts
+    python_path: ../common
   bao.sdss_dr12_lrg_bao_dmdh: null
   bao.sdss_dr16_lrg_bao_dmdh: null
   bao.sdss_dr16_bao_elg: null
@@ -75,5 +75,4 @@ sampler:
     Rminus1_stop: 0.01
     Rminus1_cl_stop: 0.2
     max_tries: 10000
-packages_path: /home/claude/q0/packages
-output: /home/claude/q0/chains/wCDM_P_SDSS_PP/chain
+output: chains/wCDM_P_SDSS_PP/chain

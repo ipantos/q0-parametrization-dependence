@@ -3,14 +3,19 @@ check_q0_gp_param_sdss.py): at the best sample, q0 = 0.5*(Om0 + Onu0) + Or0 + 0.
 (derived parameter in the chain)
 versus q0 = -1 + (dH/dz)/H at z=0 from CAMB with the same w(z) table."""
 import sys, numpy as np, camb, yaml
-sys.path.insert(0, "/home/claude/q0/scripts")
+from pathlib import Path
+REPO = Path(__file__).resolve().parents[1]   # repository folder
+def chain_root(run):
+    """Root name of the chain files of a run, in <model folder>/chains/<run>/."""
+    model = run[3:].split("mean")[0] if run.startswith("GP_") else run.split("_")[0]
+    return str(REPO / model / "chains" / run / "chain")
+sys.path.insert(0, str(REPO / "common"))
 import bg_theory as B0, bg_theory_param as BP
 from getdist import loadMCSamples
-C = "/home/claude/q0/chains/"
 runs = [(m, t, c) for c in ["P_DESI_PP", "P_SDSS_PP"] for m in ["LCDM", "wCDM", "CPL"] for t in ["l0.3_s0.9", "l1.2_s0.6", "l5_s0.3"]]
 runs += [(m, "l1.2_s0.6", "P_DESI_PP") for m in ["BA", "JBP", "LOG"]]
 for m, t, c in runs:
-    root = C + f"GP_{m}mean_{t}_{c}/chain"
+    root = chain_root(f"GP_{m}mean_{t}_{c}")
     info = yaml.safe_load(open(root + ".updated.yaml"))
     s = loadMCSamples(root, settings={"ignore_rows": 0.3}); P = s.getParams(); i = np.argmin(s.loglikes)
     u = np.array([getattr(P, f"u{k}")[i] for k in range(11)])
