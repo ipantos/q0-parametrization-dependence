@@ -22,7 +22,7 @@ Three combinations are used:
 - `P_PP`: compressed CMB + Pantheon+, without BAO.
 
 Pantheon+ is used through the Cobaya likelihood `sn.pantheonplus`
-(supernovae with z > 0.01, full covariance), with the absolute magnitude
+(light curves with z > 0.01, full covariance), with the absolute magnitude
 marginalized analytically. The BAO likelihoods are the Cobaya BAO-only
 likelihoods of DESI DR2 and SDSS.
 
