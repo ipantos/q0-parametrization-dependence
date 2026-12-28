@@ -14,7 +14,7 @@ onuh2 = b.get_Omega('nu') * 0.68**2
 orh2 = (b.get_Omega('photon') + b.get_Omega('neutrino')) * 0.68**2
 
 rows = []
-for run in sorted(glob.glob('[1-5]_*/chains/*')):
+for run in sorted(glob.glob('[1-6]_*/chains/*')):
     parts = []
     for f in sorted(glob.glob(run + '/chain.[0-9].txt')):
         names = open(f).readline()[1:].split()
