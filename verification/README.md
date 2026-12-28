@@ -15,6 +15,7 @@ w0 + w1 < 0 for CPL and the logarithmic form.
    z above 0.05, 0.10, 0.15, 0.20 or 0.295, for CPL, BA, JBP and the logarithmic form.
 4. `4_CMB_DESI_SNcut_wide_wa_prior`: CPL with supernovae at z > 0.295, with the lower limit of
    w1 moved from −3 to −10.
+5. `5_CMB_SDSS_SNcuts`: as folder 3, with SDSS BAO.
 
 `<MODEL>_P_<DATA>` names a run, and `_PPz<value>` gives the minimum supernova redshift. For each run
 there is a configuration file (`*.yaml`) and, in `chains/<run>/`, two chains (`chain.1.txt`,
