@@ -1,0 +1,434 @@
+theory:
+  bg:
+    mode: gp
+    params: null
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: bg_theory.BackgroundCAMB
+    python_path: ../common
+    input_params:
+    - H0
+    - ombh2
+    - omch2
+    - sigf
+    - ell
+    - u0
+    - u1
+    - u2
+    - u3
+    - u4
+    - u5
+    - u6
+    - u7
+    - u8
+    - u9
+    - u10
+    - w0m
+    - wam
+    output_params:
+    - thetastar
+    - rdrag
+    - q0
+    - w_z0
+    - w0
+    - w1
+    - w2
+    - w3
+    - w4
+    - w5
+    - w6
+    - w7
+    - w8
+    - w9
+    - w10
+likelihood:
+  cmb_compressed:
+    type: []
+    speed: -1
+    stop_at_error: false
+    version: null
+    class: cmb_compressed2.CMBCompressedDESI
+    python_path: ../common
+    input_params:
+    - ombh2
+    - omch2
+    output_params: []
+  bao.desi_dr2.desi_bao_all:
+    path: null
+    measurements_file: bao_data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt
+    cov_file: bao_data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt
+    rs_fid: 1
+    aliases:
+    - BAO
+    speed: 2000
+    type: BAO
+    rs_rescale: null
+    prob_dist: null
+    invcov_file: null
+    redshift: null
+    observable_1: null
+    observable_2: null
+    observable_3: null
+    grid_file: null
+    stop_at_error: false
+    version: null
+    input_params: []
+    output_params: []
+  sn.pantheonplus:
+    path: null
+    dataset_file: PantheonPlus/config.dataset
+    dataset_params: null
+    aliases:
+    - PantheonPlus
+    use_abs_mag: false
+    speed: 100
+    type: SN
+    stop_at_error: false
+    version: null
+    input_params: []
+    output_params: []
+prior:
+  gp_and_early_time: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell,
+    w0m, H0, ombh2, Om: __import__(''gp_repar'').logprior(wa, wb, [v2, v3, v4, v5,
+    v6, v7, v8, v9, v10], sigf, lnell, w0m, H0, ombh2, Om)'
+params:
+  H0:
+    prior:
+      min: 40
+      max: 100
+    ref:
+      dist: norm
+      loc: 68
+      scale: 1
+    proposal: 0.5
+    latex: H_0
+  ombh2:
+    prior:
+      min: 0.005
+      max: 0.1
+    ref:
+      dist: norm
+      loc: 0.0222
+      scale: 0.0002
+    proposal: 0.0001
+    latex: \omega_b
+  Om:
+    prior:
+      min: 0.05
+      max: 0.7
+    ref:
+      dist: norm
+      loc: 0.31
+      scale: 0.01
+    proposal: 0.005
+    latex: \Omega_{m0}
+    drop: true
+  omch2:
+    value: 'lambda Om, H0, ombh2: Om*(H0/100.)**2 - ombh2'
+    latex: \omega_c
+    derived: true
+  sigf:
+    prior:
+      min: 0.3
+      max: 0.9
+    ref:
+      dist: norm
+      loc: 0.6
+      scale: 0.05
+    proposal: 0.1
+    latex: \sigma_f
+  ell:
+    value: 'lambda lnell: np.exp(lnell)'
+    latex: \ell
+    derived: true
+  wa:
+    prior:
+      min: -9
+      max: 6
+    ref:
+      dist: norm
+      loc: -0.95
+      scale: 0.03
+    proposal: 0.03
+    latex: w(0.25)
+    drop: true
+  wb:
+    prior:
+      min: -9
+      max: 6
+    ref:
+      dist: norm
+      loc: -1.2
+      scale: 0.05
+    proposal: 0.05
+    latex: w(1)
+    drop: true
+  v2:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v3:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v4:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v5:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v6:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v7:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v8:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v9:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  v10:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 1
+    ref:
+      dist: norm
+      loc: 0
+      scale: 0.3
+    proposal: 0.4
+    drop: true
+  u0:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(0, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u1:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(1, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u2:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(2, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u3:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(3, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u4:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(4, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u5:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(5, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u6:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(6, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u7:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(7, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u8:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(8, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u9:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(9, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf,
+      lnell, w0m)'
+    derived: true
+  u10:
+    value: 'lambda wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10, sigf, lnell, w0m:
+      __import__(''gp_repar'').u(10, wa, wb, v2, v3, v4, v5, v6, v7, v8, v9, v10,
+      sigf, lnell, w0m)'
+    derived: true
+  thetastar:
+    derived: true
+  rdrag:
+    derived: true
+  q0:
+    derived: true
+  w_z0:
+    derived: true
+  w0:
+    derived: true
+  w1:
+    derived: true
+  w2:
+    derived: true
+  w3:
+    derived: true
+  w4:
+    derived: true
+  w5:
+    derived: true
+  w6:
+    derived: true
+  w7:
+    derived: true
+  w8:
+    derived: true
+  w9:
+    derived: true
+  w10:
+    derived: true
+  w0m:
+    prior:
+      min: -3.0
+      max: 1.0
+    ref:
+      dist: norm
+      loc: -1.0
+      scale: 0.05
+    proposal: 0.05
+    latex: m
+  wam:
+    value: 0.0
+  lnell:
+    prior:
+      min: -1.2039728043259361
+      max: 1.6094379124341003
+    ref:
+      dist: norm
+      loc: 0.2
+      scale: 0.2
+    proposal: 0.4
+    latex: \ln\ell
+    drop: true
+  chi2__BAO:
+    latex: \chi^2_\mathrm{BAO}
+    derived: true
+  chi2__SN:
+    latex: \chi^2_\mathrm{SN}
+    derived: true
+sampler:
+  mcmc:
+    sampler_type: mcmc
+    supports_periodic_params: true
+    burn_in: 0
+    max_tries: 100000
+    covmat: GPF_P_DESI_PP.covmat
+    covmat_params: null
+    proposal_scale: 2.4
+    output_every: 60s
+    learn_every: 40d
+    temperature: 1
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 2.0
+    learn_proposal_Rminus1_max_early: 30.0
+    learn_proposal_Rminus1_min: 0.0
+    max_samples: .inf
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2
+    Rminus1_cl_level: 0.95
+    Rminus1_single_split: 4
+    measure_speeds: false
+    oversample_power: 0.4
+    oversample_thin: true
+    drag: false
+    blocking:
+    - - 1
+      - - H0
+        - ombh2
+        - Om
+        - sigf
+        - wa
+        - wb
+        - v2
+        - v3
+        - v4
+        - v5
+        - v6
+        - v7
+        - v8
+        - v9
+        - v10
+        - w0m
+        - lnell
+    callback_function: null
+    callback_every: null
+    seed: null
+    check_every: null
+    oversample: null
+    drag_limits: null
+    fallback_covmat_scale: 4
+    version: 3.6.2
+output: chain
+packages_path: packages
+version: 3.6.2
